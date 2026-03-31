@@ -67,4 +67,24 @@ if vim.g.vscode then
     vim.keymap.set('n', '<leader>sS', function() 
         vscode.call('workbench.action.showAllSymbols') 
     end)
+    -- Activar números de línea y números relativos
+    vim.opt.number = true
+    vim.opt.relativenumber = true
+    -- Abrir/Cerrar el explorador de archivos de VS Code usando el motor de Neovim
+    vim.keymap.set('n', '<leader>e', [[<cmd>call VSCodeNotify('workbench.action.toggleSidebarVisibility')<CR>]], { desc = 'Toggle Explorer' })
+
+    -- Ejecutar test bajo el cursor (Test Nearest)
+    vim.keymap.set('n', '<leader>tn', function()
+        require('vscode').call('testing.runAtCursor')
+    end)
+
+    -- Ejecutar tests del archivo actual (Test File)
+    vim.keymap.set('n', '<leader>tf', function()
+	require('vscode').call('testing.runCurrentFile')
+    end)
+
+    -- Debuguear test bajo el cursor (Test Debug)
+    vim.keymap.set('n', '<leader>td', function()
+	require('vscode').call('testing.runAtCursor') -- O testing.debugAtCursor
+    end)
 end
